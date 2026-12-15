@@ -1,0 +1,116 @@
+use company;
+CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT,
+    city VARCHAR(50),
+    gender VARCHAR(10)
+);
+
+INSERT INTO Employees VALUES
+(1, 'Amit', 'IT', 50000, 'Pune', 'Male'),
+(2, 'Riya', 'HR', 40000, 'Mumbai', 'Female'),
+(3, 'Raj', 'IT', 60000, 'Pune', 'Male'),
+(4, 'Sneha', 'HR', 45000, 'Mumbai', 'Female'),
+(5, 'Karan', 'Sales', 35000, 'Delhi', 'Male'),
+(6, 'Priya', 'IT', 55000, 'Delhi', 'Female'),
+(7, 'Neha', 'Sales', 30000, 'Pune', 'Female'),
+(8, 'Rahul', 'IT', 65000, 'Mumbai', 'Male'),
+(9, 'Pooja', 'HR', 42000, 'Pune', 'Female'),
+(10, 'Arjun', 'Sales', 38000, 'Delhi', 'Male');
+
+#group by clause average salary of each department.
+
+SELECT department, avg(salary)
+from Employees
+group by department;
+
+#maximum salary in each department.
+SELECT department,max(salary)
+from Employees
+group by department;
+
+#minimum salary in each department.
+SELECT department,min(salary)
+from Employees
+group by department;
+
+#total salary paid by each department.
+SELECT department,sum(salary)
+from Employees
+group by department;
+
+#Find the number of employees in each city.
+SELECT city,count(name)
+from Employees
+group by city;
+
+#Find the average salary of employees whose salary is greater than 40,000, grouped by department.
+SELECT department,avg(salary)
+from employees
+where salary>40000
+group by department;
+
+
+#Count male and female employees separately.
+Select gender, count(*)
+from employees
+group by gender;
+
+#Find the total salary of employees in Pune, grouped by department.
+SELECT department,sum(salary)
+from employees
+where city="pune"
+group by department;
+
+#Find the number of employees in each department whose salary is above 40,000.
+SELECT department,count(name)
+from employees
+where salary > 40000
+group by department;
+
+#Display departments having more than 2 employees.
+SELECT department,count(name)
+from employees
+where department< 2 
+group by department;
+
+#Display departments whose average salary is greater than 45,000
+select department
+from employees
+group by department
+having avg(salary) > 45000;
+
+#Find cities having more than 2 employees.
+select city,count(name)
+from employees
+group by city
+having count(name)>2;
+
+#Find departments where the total salary is greater than 1,00,000.
+select department,sum(salary)
+from employees
+group by department
+having sum(salary) > 100000;
+
+#Display the names and salaries of employees whose salary is greater than 40,000, arranged in descending order of salary.
+select salary,name
+from employees
+where salary > 40000
+order by salary DESC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
